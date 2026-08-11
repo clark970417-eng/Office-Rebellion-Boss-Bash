@@ -2,8 +2,6 @@
 
 A browser-based cooperative boss game developed as a school software project.
 
-**Author:** Clark
-
 ## Purpose
 
 I created Office Rebellion: Boss Bash to explore how real-time multiplayer systems, cross-device controls, and collaborative game design can work in an accessible web application. Players can join from desktop or mobile devices, coordinate attacks, and contribute to a shared match without installing a traditional game client.
