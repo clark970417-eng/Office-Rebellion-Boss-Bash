@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Staff HUD Icon Gallery
 
-# Run and deploy your AI Studio app
+A reusable set of custom role icons created for the Office Rebellion game interface.
 
-This contains everything you need to run your app locally.
+**Author:** Clark
 
-View your app in AI Studio: https://ai.studio/apps/drive/1eVl9yvW_dxOpu1vtmdb8h4snpOy9vRYF
+## Overview
+
+This subproject provides a browser-based gallery for reviewing the character badges used to distinguish staff roles in the game. Each asset follows the same circular composition, high-contrast color system, and game HUD visual language so that roles remain recognizable at small sizes.
+
+## Included Roles
+
+- Beauty
+- Academic Affairs
+- Student Affairs
+- Human Resources
+- Cashier
+- Design
+
+## Technical Stack
+
+- React and TypeScript
+- Vite
+- Custom SVG components
 
 ## Run Locally
 
-**Prerequisites:**  Node.js
+```bash
+npm install
+npm run dev
+```
 
+## Production Build
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+```bash
+npm run build
+npm run preview
+```
+
+The final SVG components are stored in `components/SVGIcons.tsx` and are integrated into the main game through its role-icon mapping.

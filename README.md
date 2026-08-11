@@ -1,50 +1,68 @@
-# Office Rebellion: Abao Bash
+# Office Rebellion: Boss Bash
 
-Co-op boss brawler set in a chaotic office. Team up, whittle down Abao's HP, and climb the rebellion leaderboard.
+A browser-based cooperative boss game developed as a school software project.
+
+**Author:** Clark
+
+## Purpose
+
+I created Office Rebellion: Boss Bash to explore how real-time multiplayer systems, cross-device controls, and collaborative game design can work in an accessible web application. Players can join from desktop or mobile devices, coordinate attacks, and contribute to a shared match without installing a traditional game client.
 
 ## Features
-- Real-time multiplayer via Firebase Realtime Database
-- Boss AI with phases, dodges, and knockback skills
-- Desktop + mobile controls (WASD/arrow keys, click-to-move, mobile joystick)
-- Ultimate attacks triggered by energy
-- PWA-ready (standalone install on mobile)
 
-## Tech Stack
-- React + Vite
+- Real-time multiplayer synchronization through Firebase Realtime Database
+- Shared boss health, player state, and leaderboard updates
+- Multi-phase boss behavior with dodges, attacks, and knockback
+- Desktop movement with keyboard or click-to-move controls
+- Touch-friendly virtual joystick and attack controls for mobile devices
+- Energy system with stronger ultimate attacks
+- Persistent local sessions for rejoining after a page reload
+- Progressive Web App support for installation on compatible devices
+- Custom role icons and game interface assets
+
+## Technical Stack
+
+- React and TypeScript
+- Vite
 - Firebase Realtime Database
 - Vite PWA
+- Custom SVG and browser-based game rendering
 
-## Quick Start
+## Run Locally
 
-### Prerequisites
-- Node.js
+### Requirements
 
-### Install
+- Node.js 18 or later
+- npm
+- A Firebase project with Realtime Database enabled
+
+### Setup
+
 ```bash
 npm install
-```
-
-### Configure
-Copy the example env file and fill in Firebase values:
-```bash
 cp .env.example .env.local
 ```
 
-Required variables:
-- `VITE_FIREBASE_API_KEY`
-- `VITE_FIREBASE_AUTH_DOMAIN`
-- `VITE_FIREBASE_DATABASE_URL`
-- `VITE_FIREBASE_PROJECT_ID`
-- `VITE_FIREBASE_STORAGE_BUCKET`
-- `VITE_FIREBASE_MESSAGING_SENDER_ID`
-- `VITE_FIREBASE_APP_ID`
+Add the following Firebase values to `.env.local`:
 
-### Run
+```env
+VITE_FIREBASE_API_KEY=
+VITE_FIREBASE_AUTH_DOMAIN=
+VITE_FIREBASE_DATABASE_URL=
+VITE_FIREBASE_PROJECT_ID=
+VITE_FIREBASE_STORAGE_BUCKET=
+VITE_FIREBASE_MESSAGING_SENDER_ID=
+VITE_FIREBASE_APP_ID=
+```
+
+Start the development server:
+
 ```bash
 npm run dev
 ```
 
-### Build / Preview
+## Build and Preview
+
 ```bash
 npm run build
 npm run preview
@@ -53,36 +71,28 @@ npm run preview
 ## Controls
 
 ### Desktop
-- Move: `WASD` or arrow keys
-- Attack: `Space`
-- Click-to-move: click a target position in the arena
+
+- Move with `WASD` or the arrow keys.
+- Attack with `Space`.
+- Click a position in the arena to move toward it.
 
 ### Mobile
-- Move: virtual joystick (bottom-left)
-- Attack: strike button (bottom-right)
 
-## Gameplay Notes
-- Energy fills as you attack; at 1000 energy your attack becomes an ultimate (3x damage).
-- Attack range is enforced for normal attacks.
-- Your session is stored in `localStorage` so you can rejoin after reloads.
+- Use the virtual joystick to move.
+- Use the attack button to strike the boss.
 
-## Debug / Admin
-- Hard reset (clears players + state): press `Shift + Alt + C` in the game.
+## Game Design Notes
 
-## Assets
-- Boss avatar: `abao.tsx`
-- Role SVGs: `game-hud-staff-icons/components/SVGIcons.tsx`
-- Role icon mapping: `components/roleIcons.tsx`
+Normal attacks require the player to be within range. Successful attacks build energy; at full energy, the next attack becomes an ultimate attack with increased damage. The shared game state allows multiple devices to participate in the same encounter and see updates in real time.
 
 ## Project Structure
-- `App.tsx` - main game UI, state orchestration
-- `components/OfficeCanvas.tsx` - game arena rendering
-- `services/firebase.ts` - realtime sync + game state
-- `constants.ts` - gameplay configuration
 
-## Troubleshooting
-- If you get stuck or see missing players, try reloading the page.
-- If game state gets corrupted, use the hard reset shortcut above.
+- `App.tsx` — main interface and game-state orchestration
+- `components/OfficeCanvas.tsx` — arena and character rendering
+- `services/firebase.ts` — real-time synchronization and shared game state
+- `constants.ts` — gameplay configuration
+- `game-hud-staff-icons` — source gallery for the custom role icons
 
-## License
-Internal project. Add a license if you plan to distribute.
+## Administrative Reset
+
+Press `Shift + Alt + C` in the game to clear the shared players and game state. This should be limited to event administrators because it affects all connected players.
