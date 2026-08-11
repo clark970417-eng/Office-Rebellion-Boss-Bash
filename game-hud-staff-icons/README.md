@@ -2,8 +2,6 @@
 
 A reusable set of custom role icons created for the Office Rebellion game interface.
 
-**Author:** Clark
-
 ## Overview
 
 This subproject provides a browser-based gallery for reviewing the character badges used to distinguish staff roles in the game. Each asset follows the same circular composition, high-contrast color system, and game HUD visual language so that roles remain recognizable at small sizes.
